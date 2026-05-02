@@ -68,16 +68,6 @@ export function Dashboard() {
       <Navbar />
       
       <div className="p-6 md:p-12">
-        {/* Home Link - Desktop Only */}
-        <div className="hidden md:block absolute top-12 right-12 z-50">
-          <a href="https://fitrimahadzir.my/" target="_blank" rel="noopener noreferrer">
-            <Button variant="outline" className="bg-white/5 border-white/10 text-white/80 hover:text-white hover:bg-white/10 backdrop-blur-md">
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to main site
-            </Button>
-          </a>
-        </div>
-
         {/* Header */}
         <header className="max-w-7xl mx-auto mb-12">
           <motion.div
@@ -95,6 +85,15 @@ export function Dashboard() {
             </div>
 
           <div className="flex flex-col gap-4 w-full md:w-96">
+            <div className="hidden md:flex justify-end">
+              <a href="https://fitrimahadzir.my/" target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" size="sm" className="bg-white/5 border-white/10 text-white/80 hover:text-white hover:bg-white/10 backdrop-blur-md">
+                  <ArrowLeft className="w-4 h-4 mr-2" />
+                  Back to main site
+                </Button>
+              </a>
+            </div>
+
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
               <Input
