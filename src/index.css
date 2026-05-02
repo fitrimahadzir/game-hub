@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --color-background: #284754;
+  --color-foreground: #ffffff;
+  --color-card: #345a6a;
+  --color-card-foreground: #ffffff;
+  --color-popover: #284754;
+  --color-popover-foreground: #ffffff;
+  --color-primary: #b7d034;
+  --color-primary-foreground: #284754;
+  --color-secondary: #345a6a;
+  --color-secondary-foreground: #ffffff;
+  --color-muted: #345a6a;
+  --color-muted-foreground: #a0aec0;
+  --color-accent: #b7d034;
+  --color-accent-foreground: #284754;
+  --color-destructive: #ef4444;
+  --color-border: #345a6a;
+  --color-input: #345a6a;
+  --color-ring: #b7d034;
+  --color-brand-accent: #b7d034;
+  
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased font-sans min-h-screen;
+    background-image: url('/images/wallpaper.svg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "GameHub",
+  "description": "A modern multi-game dashboard with iframe-based game embedding.",
+  "requestFramePermissions": []
+}
