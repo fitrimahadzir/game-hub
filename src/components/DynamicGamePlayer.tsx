@@ -4,6 +4,7 @@ import { GameFrame } from './GameFrame';
 import { GAMES } from '../constants';
 import { supabase } from '../lib/supabase';
 import { Game } from '../types';
+import { Navbar } from './Navbar';
 
 export function DynamicGamePlayer() {
   const { slug } = useParams<{ slug: string }>();
@@ -67,17 +68,27 @@ export function DynamicGamePlayer() {
   if (!game || !game.iframeUrl) {
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6 text-center">
-        <h2 className="text-2xl text-white mb-4">Game not found</h2>
-        <p className="text-white/60 mb-8">We couldn't find the game you're looking for.</p>
-        <button 
-          onClick={() => navigate('/')}
-          className="px-6 py-2 bg-brand-accent text-background rounded-full hover:opacity-90 transition-opacity"
-        >
-          Return to Dashboard
-        </button>
+        <Navbar />
+        <div className="flex-1 flex flex-col items-center justify-center">
+          <h2 className="text-2xl text-white mb-4">Game not found</h2>
+          <p className="text-white/60 mb-8">We couldn't find the game you're looking for.</p>
+          <button 
+            onClick={() => navigate('/')}
+            className="px-6 py-2 bg-brand-accent text-background rounded-full hover:opacity-90 transition-opacity"
+          >
+            Return to Dashboard
+          </button>
+        </div>
       </div>
     );
   }
 
-  return <GameFrame src={game.iframeUrl} title={game.title} />;
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Navbar />
+      <div className="flex-1 relative">
+        <GameFrame src={game.iframeUrl} title={game.title} />
+      </div>
+    </div>
+  );
 }

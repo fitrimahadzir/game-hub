@@ -8,6 +8,7 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { supabase } from '../lib/supabase';
 import { Game } from '../types';
+import { Navbar } from './Navbar';
 
 export function Dashboard() {
   const [search, setSearch] = useState('');
@@ -63,32 +64,35 @@ export function Dashboard() {
   });
 
   return (
-    <div className="min-h-screen text-white p-6 md:p-12 relative">
-      {/* Home Link */}
-      <div className="absolute top-6 right-6 md:top-12 md:right-12 z-50">
-        <a href="https://fitrimahadzir.my/" target="_blank" rel="noopener noreferrer">
-          <Button variant="outline" className="bg-white/5 border-white/10 text-white/80 hover:text-white hover:bg-white/10 backdrop-blur-md">
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to main site
-          </Button>
-        </a>
-      </div>
+    <div className="min-h-screen text-white relative flex flex-col">
+      <Navbar />
+      
+      <div className="p-6 md:p-12">
+        {/* Home Link - Desktop Only */}
+        <div className="hidden md:block absolute top-12 right-12 z-50">
+          <a href="https://fitrimahadzir.my/" target="_blank" rel="noopener noreferrer">
+            <Button variant="outline" className="bg-white/5 border-white/10 text-white/80 hover:text-white hover:bg-white/10 backdrop-blur-md">
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to main site
+            </Button>
+          </a>
+        </div>
 
-      {/* Header */}
-      <header className="max-w-7xl mx-auto mb-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-8"
-        >
-          <div>
-            <h1 className="text-5xl md:text-7xl mb-4" style={{ fontFamily: "'Carena', sans-serif" }}>
-              GAME<span className="text-brand-accent">HUB</span>
-            </h1>
-            <p className="text-white/60 text-lg max-w-md">
-              A collection of my web-based game projects.
-            </p>
-          </div>
+        {/* Header */}
+        <header className="max-w-7xl mx-auto mb-12">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="flex flex-col md:flex-row md:items-end justify-between gap-8"
+          >
+            <div>
+              <h1 className="hidden md:block text-5xl md:text-7xl mb-4" style={{ fontFamily: "'Carena', sans-serif" }}>
+                GAME<span className="text-brand-accent">HUB</span>
+              </h1>
+              <p className="text-white/60 text-lg max-w-md">
+                A collection of my web-based game projects.
+              </p>
+            </div>
 
           <div className="flex flex-col gap-4 w-full md:w-96">
             <div className="relative">
@@ -163,5 +167,6 @@ export function Dashboard() {
         </div>
       </footer>
     </div>
-  );
+  </div>
+);
 }
